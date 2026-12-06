@@ -1,16 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>আমার প্রোফাইল - পূর্ব আতাকরা সমাজ কল্যাণ</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       background: #f3f6f4;
       margin: 0;
       padding: 20px;
+      color: #18352a;
     }
+
     .profile {
       max-width: 500px;
       margin: 25px auto;
@@ -19,7 +23,16 @@
       border-radius: 12px;
       box-shadow: 0 2px 12px #0001;
     }
-    h2 { text-align: center; color: #176b3a; }
+
+    h2 {
+      text-align: center;
+      color: #176b3a;
+    }
+
+    h3 {
+      color: #176b3a;
+    }
+
     .photo {
       width: 120px;
       height: 120px;
@@ -28,6 +41,7 @@
       display: block;
       margin: 15px auto;
     }
+
     .info {
       padding: 11px;
       margin: 8px 0;
@@ -35,6 +49,23 @@
       border-radius: 7px;
       overflow-wrap: anywhere;
     }
+
+    label {
+      display: block;
+      margin-top: 13px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
     button {
       width: 100%;
       padding: 12px;
@@ -44,80 +75,130 @@
       background: #176b3a;
       color: white;
       font-size: 16px;
+      cursor: pointer;
     }
-    #message { text-align: center; }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    .secondary {
+      background: #64746a;
+    }
+
+    #message {
+      text-align: center;
+    }
+
+    #editProfileForm {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+    }
+
+    .notice {
+      background: #e8f5ec;
+      padding: 12px;
+      border-radius: 8px;
+      color: #176b3a;
+      text-align: center;
+      margin: 12px 0;
+    }
   </style>
 </head>
+
 <body>
 
 <div class="profile">
+
   <h2>আমার প্রোফাইল</h2>
-  <button type="button" onclick="window.location.href='index.html'">
-  হোম পেজে ফিরে যান
+
+  <button type="button" class="secondary"
+    onclick="window.location.href='index.html'">
+    হোম পেজে ফিরে যান
   </button>
+
   <p id="message">তথ্য লোড হচ্ছে...</p>
 
   <div id="profileInfo"></div>
+
   <div style="margin-top:15px;">
-  <label>নতুন প্রোফাইল ছবি নির্বাচন করুন</label>
-  <input type="file" id="newProfilePhoto" accept="image/*">
-  <button id="uploadProfilePhotoBtn" type="button">
-    ছবি আপলোড করুন
-  </button>
-</div>
-   <div id="editRequestStatus"></div>
+    <label>নতুন প্রোফাইল ছবি নির্বাচন করুন</label>
+    <input type="file" id="newProfilePhoto" accept="image/*">
+
+    <button id="uploadProfilePhotoBtn" type="button">
+      ছবি আপলোড করুন
+    </button>
+  </div>
+
   <div id="loginAccount"></div>
+
+  <div class="notice">
+    এখন থেকে নিজের প্রোফাইলের তথ্য নিজেই পরিবর্তন করতে পারবেন।
+    অ্যাডমিন অনুমোদনের প্রয়োজন নেই।
+  </div>
+
   <button id="editProfileBtn" type="button">
-  প্রোফাইলের তথ্য পরিবর্তন
-  </button>
-<div id="editProfileForm" hidden>
-  <h3>প্রোফাইল পরিবর্তনের আবেদন</h3>
-
-  <label>নাম</label>
-  <input type="text" id="editFullName">
-
-  <label>ঠিকানা</label>
-  <input type="text" id="editAddress">
-
-  <label>মোবাইল নম্বর</label>
-  <input type="text" id="editPhone">
-<label>পেশা</label>
-<input type="text" id="editOccupation">
-
-<label>রক্তের গ্রুপ</label>
-<select id="editBloodGroup">
-  <option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
-  <option value="A+">A+</option>
-  <option value="A-">A-</option>
-  <option value="B+">B+</option>
-  <option value="B-">B-</option>
-  <option value="AB+">AB+</option>
-  <option value="AB-">AB-</option>
-  <option value="O+">O+</option>
-  <option value="O-">O-</option>
-</select>
-
-<label>আপনি কি প্রবাসী?</label>
-<select id="editIsExpat">
-  <option value="">নির্বাচন করুন</option>
-  <option value="হ্যাঁ">হ্যাঁ</option>
-  <option value="না">না</option>
-</select>
-
-<label>দেশের নাম</label>
-<input type="text" id="editCountry" placeholder="প্রবাসী হলে দেশের নাম">
-  <label>বিস্তারিত</label>
-  <textarea id="editDetails"></textarea>
-
-  <button id="submitEditRequestBtn" type="button">
-    পরিবর্তনের আবেদন জমা দিন
+    প্রোফাইলের তথ্য পরিবর্তন করুন
   </button>
 
-  <button id="cancelEditBtn" type="button">
-    বাতিল
+  <div id="editProfileForm" hidden>
+
+    <h3>নিজের তথ্য পরিবর্তন করুন</h3>
+
+    <label>নাম</label>
+    <input type="text" id="editFullName">
+
+    <label>ঠিকানা</label>
+    <input type="text" id="editAddress">
+
+    <label>মোবাইল নম্বর</label>
+    <input type="text" id="editPhone">
+
+    <label>পেশা</label>
+    <input type="text" id="editOccupation">
+
+    <label>রক্তের গ্রুপ</label>
+    <select id="editBloodGroup">
+      <option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+    </select>
+
+    <label>আপনি কি প্রবাসী?</label>
+    <select id="editIsExpat">
+      <option value="">নির্বাচন করুন</option>
+      <option value="হ্যাঁ">হ্যাঁ</option>
+      <option value="না">না</option>
+    </select>
+
+    <label>দেশের নাম</label>
+    <input type="text" id="editCountry"
+      placeholder="প্রবাসী হলে দেশের নাম">
+
+    <label>বিস্তারিত</label>
+    <textarea id="editDetails" rows="4"></textarea>
+
+    <button id="submitEditRequestBtn" type="button">
+      তথ্য সংরক্ষণ করুন
+    </button>
+
+    <button id="cancelEditBtn" type="button" class="secondary">
+      বাতিল
+    </button>
+
+  </div>
+
+  <button id="logoutBtn" hidden>
+    লগআউট
   </button>
-</div>
-  <button id="logoutBtn" hidden>লগআউট</button>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -126,7 +207,9 @@
 <script>
 
 let currentProfile = null;
+
 async function loadProfile() {
+
   const message = document.getElementById("message");
   const profileInfo = document.getElementById("profileInfo");
 
@@ -142,23 +225,27 @@ async function loadProfile() {
     .from("member_applications")
     .select("full_name, address, phone, occupation, blood_group, is_expat, country, details, photo_url, approval_status")
     .eq("user_id", authData.user.id)
-.order("created_at", { ascending: false })
-.limit(1)
-.maybeSingle();
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
 
   if (error) {
     message.textContent = "তথ্য লোড হয়নি: " + error.message;
     return;
   }
-currentProfile = data;
+
+  currentProfile = data;
+
   if (!data) {
     message.textContent = "আপনার নিবন্ধনের তথ্য পাওয়া যায়নি।";
     return;
   }
 
   message.textContent = "";
+  profileInfo.innerHTML = "";
 
   if (data.photo_url) {
+
     const { data: photoData } = await supabaseClient.storage
       .from("member-photos")
       .createSignedUrl(data.photo_url, 3600);
@@ -173,8 +260,8 @@ currentProfile = data;
   }
 
   const statusNames = {
-    pending: "অনুমোদনের অপেক্ষায়",
-    approved: "অনুমোদিত",
+    pending: "অপেক্ষমাণ",
+    approved: "সদস্য হিসেবে যুক্ত",
     rejected: "প্রত্যাখ্যাত"
   };
 
@@ -187,10 +274,8 @@ currentProfile = data;
     ["প্রবাসী", data.is_expat],
     ["দেশ", data.country],
     ["বিস্তারিত", data.details],
-    ["আবেদনের অবস্থা", statusNames[data.approval_status] || data.approval_status]
+    ["সদস্যের অবস্থা", statusNames[data.approval_status] || data.approval_status]
   ];
-
-  
 
   fields.forEach(([label, value]) => {
     const div = document.createElement("div");
@@ -200,68 +285,57 @@ currentProfile = data;
   });
 
   document.getElementById("logoutBtn").hidden = false;
+
+  document.getElementById("loginAccount").textContent =
+    "লগইন অ্যাকাউন্ট: " + authData.user.email;
 }
 
-async function loadEditRequestStatus() {
-  const statusBox = document.getElementById("editRequestStatus");
-  const accountBox = document.getElementById("loginAccount");
 
-  const { data: authData } = await supabaseClient.auth.getUser();
+// তথ্য পরিবর্তনের ফর্ম খুলবে
 
-  if (!authData.user) return;
-
-  accountBox.textContent = "লগইন অ্যাকাউন্ট: " + authData.user.email;
-
-  const { data, error } = await supabaseClient
-    .from("member_edit_requests")
-    .select("status, created_at")
-    .eq("user_id", authData.user.id)
-    .order("created_at", { ascending: false })
-    .limit(1);
-
-  if (error) {
-    statusBox.textContent = "আবেদনের অবস্থা লোড হয়নি: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    statusBox.textContent = "আপনার কোনো পরিবর্তনের আবেদন নেই।";
-    return;
-  }
-
-  const names = {
-    pending: "অনুমোদনের অপেক্ষায়",
-    approved: "অনুমোদিত",
-    rejected: "প্রত্যাখ্যাত"
-  };
-
-  statusBox.textContent =
-    "সর্বশেষ পরিবর্তনের আবেদনের অবস্থা: " +
-    (names[data[0].status] || data[0].status);
-}
-document.getElementById("logoutBtn").onclick = async () => {
-  await supabaseClient.auth.signOut();
-  window.location.href = "login.html";
-};
 document.getElementById("editProfileBtn").addEventListener("click", () => {
+
   if (!currentProfile) return;
 
-  document.getElementById("editFullName").value = currentProfile.full_name || "";
-  document.getElementById("editAddress").value = currentProfile.address || "";
-  document.getElementById("editPhone").value = currentProfile.phone || "";
-  document.getElementById("editOccupation").value = currentProfile.occupation || "";
-document.getElementById("editBloodGroup").value = currentProfile.blood_group || "";
-document.getElementById("editIsExpat").value = currentProfile.is_expat || "";
-document.getElementById("editCountry").value = currentProfile.country || "";
-  document.getElementById("editDetails").value = currentProfile.details || "";
+  document.getElementById("editFullName").value =
+    currentProfile.full_name || "";
+
+  document.getElementById("editAddress").value =
+    currentProfile.address || "";
+
+  document.getElementById("editPhone").value =
+    currentProfile.phone || "";
+
+  document.getElementById("editOccupation").value =
+    currentProfile.occupation || "";
+
+  document.getElementById("editBloodGroup").value =
+    currentProfile.blood_group || "";
+
+  document.getElementById("editIsExpat").value =
+    currentProfile.is_expat || "";
+
+  document.getElementById("editCountry").value =
+    currentProfile.country || "";
+
+  document.getElementById("editDetails").value =
+    currentProfile.details || "";
 
   document.getElementById("editProfileForm").hidden = false;
 });
 
+
+// বাতিল বাটন
+
 document.getElementById("cancelEditBtn").addEventListener("click", () => {
   document.getElementById("editProfileForm").hidden = true;
 });
-  document.getElementById("submitEditRequestBtn").addEventListener("click", async () => {
+
+
+// সরাসরি নিজের প্রোফাইল আপডেট
+
+document.getElementById("submitEditRequestBtn").addEventListener("click", async () => {
+
   const { data: authData } = await supabaseClient.auth.getUser();
 
   if (!authData.user) {
@@ -269,31 +343,56 @@ document.getElementById("cancelEditBtn").addEventListener("click", () => {
     return;
   }
 
-  const { error } = await supabaseClient
-   .from("member_edit_requests")
-    .insert({
-      user_id: authData.user.id,
-      full_name: document.getElementById("editFullName").value.trim(),
-      address: document.getElementById("editAddress").value.trim(),
-      phone: document.getElementById("editPhone").value.trim(),
-      occupation: document.getElementById("editOccupation").value.trim(),
-      blood_group: document.getElementById("editBloodGroup").value,
-      is_expat: document.getElementById("editIsExpat").value,
-      country: document.getElementById("editCountry").value.trim(),
-      details: document.getElementById("editDetails").value.trim(),
-      status: "pending"
-  
-    });
+  const button = document.getElementById("submitEditRequestBtn");
 
-  if (error) {
-    alert("আবেদন জমা হয়নি: " + error.message);
-    return;
+  button.disabled = true;
+  button.textContent = "আপডেট হচ্ছে...";
+
+  try {
+
+    const { error } = await supabaseClient.rpc(
+      "update_my_member_profile",
+      {
+        p_full_name: document.getElementById("editFullName").value.trim(),
+        p_address: document.getElementById("editAddress").value.trim(),
+        p_phone: document.getElementById("editPhone").value.trim(),
+        p_occupation: document.getElementById("editOccupation").value.trim(),
+        p_blood_group: document.getElementById("editBloodGroup").value,
+        p_is_expat: document.getElementById("editIsExpat").value,
+        p_country: document.getElementById("editCountry").value.trim(),
+        p_details: document.getElementById("editDetails").value.trim()
+      }
+    );
+
+    if (error) throw error;
+
+    alert("আপনার প্রোফাইল সফলভাবে পরিবর্তন হয়েছে।");
+
+    window.location.reload();
+
+  } catch (error) {
+
+    alert("তথ্য পরিবর্তন হয়নি: " + error.message);
+
+    button.disabled = false;
+    button.textContent = "তথ্য সংরক্ষণ করুন";
   }
-
-  alert("আপনার পরিবর্তনের আবেদন জমা হয়েছে। অ্যাডমিনের অনুমোদনের অপেক্ষা করুন।");
-  document.getElementById("editProfileForm").hidden = true;
 });
-  document.getElementById("uploadProfilePhotoBtn")
+
+
+// লগআউট
+
+document.getElementById("logoutBtn").onclick = async () => {
+
+  await supabaseClient.auth.signOut();
+
+  window.location.href = "login.html";
+};
+
+
+// নতুন প্রোফাইল ছবি আপলোড
+
+document.getElementById("uploadProfilePhotoBtn")
 .addEventListener("click", async () => {
 
   const file = document.getElementById("newProfilePhoto").files[0];
@@ -316,10 +415,12 @@ document.getElementById("cancelEditBtn").addEventListener("click", () => {
   }
 
   const button = document.getElementById("uploadProfilePhotoBtn");
+
   button.disabled = true;
   button.textContent = "আপলোড হচ্ছে...";
 
   try {
+
     const path = authData.user.id + "/" + Date.now() + "-" + file.name;
 
     const { error: uploadError } = await supabaseClient.storage
@@ -336,16 +437,23 @@ document.getElementById("cancelEditBtn").addEventListener("click", () => {
     if (error) throw error;
 
     alert("প্রোফাইল ছবি সফলভাবে পরিবর্তন হয়েছে।");
+
     window.location.reload();
 
   } catch (error) {
+
     alert("ছবি আপলোড হয়নি: " + error.message);
+
     button.disabled = false;
     button.textContent = "ছবি আপলোড করুন";
   }
 });
+
+
+// পেজ চালু হলে তথ্য লোড হবে
+
 loadProfile();
-  loadEditRequestStatus();
+
 </script>
 
 </body>
