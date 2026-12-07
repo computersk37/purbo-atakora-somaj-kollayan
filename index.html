@@ -11,6 +11,19 @@
   <meta name="keywords" content="পূর্ব আতাকরা সমাজ কল্যাণ, পূর্ব আতাকরা, সমাজ কল্যাণ, সামাজিক সংগঠন, সদস্য নিবন্ধন">
   <meta name="robots" content="index, follow">
 
+  <!-- ANDROID APP SETTINGS -->
+  <meta name="theme-color" content="#087a43">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="পূর্ব আতাকরা">
+
+  <!-- PWA MANIFEST -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- APP LOGO -->
+  <link rel="icon" type="image/png" href="file_00000000efe88211984c7a7fee7e28c5.png">
+  <link rel="apple-touch-icon" href="file_00000000efe88211984c7a7fee7e28c5.png">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -443,8 +456,6 @@
       font-size: 22px;
       font-weight: 900;
     }
-
-    /* এই অংশে তিনটি কার্যক্রমের লেখাই মোটা করা হয়েছে */
 
     .card p {
       color: #18352a;
@@ -1081,6 +1092,36 @@ async function loadHomeNotices() {
 loadTotalMembers();
 checkHomeLogin();
 loadHomeNotices();
+
+/* ANDROID PWA SERVICE WORKER */
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      const registration = await navigator.serviceWorker.register(
+        "service-worker.js"
+      );
+
+      console.log(
+        "PWA Service Worker registered:",
+        registration.scope
+      );
+
+    } catch (error) {
+
+      console.log(
+        "Service Worker registration failed:",
+        error
+      );
+
+    }
+
+  });
+
+}
 
 </script>
 
