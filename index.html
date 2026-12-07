@@ -613,60 +613,598 @@
         font-size: 25px;
       }
 
-      #aboutText {
-        font-size: 16px;
-        padding: 20px 15px;
-      }
+<style>
+:root {
+  --primary: #087a70;
+  --secondary: #6551c9;
+  --accent: #f4bd45;
+  --bg: #f5f7fc;
+  --text: #26344a;
+  --card: #ffffff;
+  --gradient: linear-gradient(135deg, #087a70, #6551c9, #a34eaa);
+  --shadow: 0 10px 30px rgba(30, 50, 90, .10);
+}
 
-      .cards {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      .card {
-        padding: 28px 20px;
-      }
+html {
+  scroll-behavior: smooth;
+}
 
-      .card h3 {
-        font-size: 21px;
-      }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-weight: 600;
+}
 
-      .card p {
-        font-size: 17px;
-        font-weight: 900;
-      }
+header {
+  background: var(--gradient);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
 
-      .notice-section {
-        padding: 40px 6%;
-      }
+.language-bar {
+  width: 100%;
+  text-align: right;
+}
 
-      .notice-section h2 {
-        font-size: 25px;
-      }
+.language-bar button {
+  padding: 9px 18px;
+  border: 1px solid #ffffff70;
+  border-radius: 25px;
+  margin-left: 6px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #ffffff20;
+  color: white;
+  transition: .3s;
+}
 
-      #homeNotices {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+.language-bar button:hover {
+  background: var(--accent);
+  color: #26344a;
+  transform: translateY(-3px);
+}
 
-      .notice-card {
-        padding: 20px;
-      }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
 
-      .notice-card h3 {
-        font-size: 19px;
-      }
+.logo {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--accent);
+  flex-shrink: 0;
+  box-shadow: 0 5px 18px #0003;
+}
 
-      .notice-card p {
-        font-size: 15px;
-        font-weight: 800;
-      }
+header h2 {
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 900;
+}
 
-      #homeLogoutArea {
-        text-align: center;
-      }
-    }
-  </style>
+.motto {
+  font-size: 14px;
+  color: #ffffffd9;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+#homeLogoutArea {
+  text-align: right;
+  padding: 12px 6%;
+  background: var(--bg);
+}
+
+#homeLogoutBtn {
+  display: none;
+  background: #e44859;
+  color: white;
+  border: 0;
+  padding: 11px 22px;
+  border-radius: 25px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.extra-links {
+  text-align: center;
+  padding: 22px 10px;
+  background: var(--bg);
+}
+
+.extra-links a {
+  display: inline-block;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 900;
+  margin: 6px;
+  background: var(--gradient);
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.extra-links a:last-child {
+  background: linear-gradient(135deg, #e18b35, #d64d80);
+}
+
+.extra-links a:hover {
+  transform: translateY(-4px);
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: var(--gradient);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff12;
+  z-index: -1;
+}
+
+.hero::before {
+  width: 300px;
+  height: 300px;
+  top: -130px;
+  left: -80px;
+}
+
+.hero::after {
+  width: 250px;
+  height: 250px;
+  bottom: -120px;
+  right: -60px;
+}
+
+.welcome {
+  display: inline-block;
+  padding: 9px 22px;
+  border: 1px solid #ffffff80;
+  border-radius: 40px;
+  margin-bottom: 20px;
+  background: #ffffff18;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 18px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 28px;
+  font-weight: 800;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #27334a;
+  text-decoration: none;
+  font-weight: 900;
+  margin: 7px;
+  box-shadow: 0 5px 15px #0002;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+section {
+  padding: 60px 7%;
+  text-align: center;
+}
+
+section h2 {
+  color: var(--primary);
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.member-section {
+  background: linear-gradient(135deg, #e1f6f1, #f0edff);
+  border-bottom: 1px solid #dce8f0;
+}
+
+.member-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--secondary);
+  margin: 5px 0;
+}
+
+#memberUnit {
+  font-size: 17px;
+}
+
+.notice-section {
+  background: linear-gradient(135deg, #fff8e9, #f9edff);
+}
+
+.notice-section h2 {
+  color: #a36b19;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+
+#homeNotices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: auto;
+  text-align: left;
+}
+
+.notice-card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #eee8f6;
+  border-top: 5px solid var(--secondary);
+  box-shadow: var(--shadow);
+  transition: .3s;
+  overflow: hidden;
+}
+
+.notice-card:hover {
+  transform: translateY(-5px);
+}
+
+.notice-card h3 {
+  color: var(--primary);
+  font-size: 20px;
+  margin: 12px 0;
+  font-weight: 900;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.notice-card p {
+  color: #35445a;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notice-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notice-label {
+  padding: 5px 13px;
+  border-radius: 30px;
+  background: #e5f5f1;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.notice-new {
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #e44859;
+  color: white;
+  font-size: 12px;
+  animation: noticePulse 1.8s infinite;
+}
+
+.notice-date {
+  display: block;
+  color: #8a7542;
+  border-top: 1px solid #eee8d8;
+  margin-top: 18px;
+  padding-top: 13px;
+  font-size: 14px;
+}
+
+.notice-empty {
+  grid-column: 1 / -1;
+  background: white;
+  border: 1px dashed #c9b7e8;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+}
+
+@keyframes noticePulse {
+  50% { opacity: .65; }
+}
+
+#about {
+  background: white;
+}
+
+#aboutText {
+  max-width: 900px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 2;
+  font-weight: 900;
+  color: #294438;
+  background: linear-gradient(135deg, #e9f8f4, #f2efff);
+  border-left: 6px solid var(--secondary);
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+#services {
+  background: linear-gradient(135deg, #f1f5ff, #e8f8f4);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 32px 24px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  min-height: 200px;
+  border-bottom: 5px solid var(--secondary);
+  transition: .3s;
+}
+
+.card:nth-child(2) {
+  border-color: #e18b35;
+}
+
+.card:nth-child(3) {
+  border-color: #087a70;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px #0002;
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.card p {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 2;
+}
+
+.contact-section {
+  background: linear-gradient(135deg, #e5f6f2, #f0edff);
+}
+
+#contactOrgName {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+#contactInfo {
+  font-size: 16px;
+}
+
+footer {
+  background: linear-gradient(135deg, #172c4b, #453879, #087a70);
+  color: white;
+  text-align: center;
+  padding: 32px 18px;
+  font-weight: 800;
+}
+
+#footerText {
+  font-weight: 900;
+}
+
+.creator-credit {
+  text-align: center;
+  padding: 22px 10px;
+  margin-top: 10px;
+}
+
+.creator-credit p {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.creator-credit h3 {
+  color: white;
+  font-size: 24px;
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+.creator-credit span {
+  color: #d5e5ef;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 12px;
+  }
+
+  .brand {
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+  }
+
+  .logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  header h2 {
+    font-size: 22px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+    width: 100%;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .language-bar {
+    text-align: center;
+  }
+
+  .extra-links {
+    padding: 14px 8px;
+  }
+
+  .extra-links a {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    margin: 9px auto;
+  }
+
+  .hero {
+    padding: 55px 15px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 10px auto;
+  }
+
+  .member-number {
+    font-size: 40px;
+  }
+
+  section {
+    padding: 42px 6%;
+  }
+
+  section h2,
+  .notice-section h2 {
+    font-size: 25px;
+  }
+
+  #aboutText {
+    font-size: 16px;
+    padding: 20px 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 28px 20px;
+  }
+
+  #homeNotices {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .notice-card {
+    padding: 20px;
+  }
+
+  .notice-card h3 {
+    font-size: 19px;
+  }
+
+  .notice-card p {
+    font-size: 15px;
+  }
+
+  #homeLogoutArea {
+    text-align: center;
+  }
+}
+</style>
 </head>
 
 <body>
