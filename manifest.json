@@ -1,0 +1,20 @@
+
+{
+  "id": "/purbo-atakora-somaj-kollayan/",
+  "name": "পূর্ব আতাকরা সমাজ কল্যাণ",
+  "short_name": "পূর্ব আতাকরা",
+  "description": "পূর্ব আতাকরা সমাজ কল্যাণ একটি সামাজিক উদ্যোগ। ঐক্য, সহযোগিতা ও মানবকল্যাণ আমাদের লক্ষ্য।",
+  "start_url": "/purbo-atakora-somaj-kollayan/",
+  "scope": "/purbo-atakora-somaj-kollayan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#087a43",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/purbo-atakora-somaj-kollayan/file_00000000efe88211984c7a7fee7e28c5.png",
+      "type": "image/png"
+    }
+  ]
+}
