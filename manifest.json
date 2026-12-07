@@ -12,12 +12,12 @@
   "lang": "bn",
   "icons": [
     {
-      "src": "/purbo-atakora-somaj-kollayan/file_00000000efe88211984c7a7fee7e28c5.png",
+      "src": "/purbo-atakora-somaj-kollayan/purbo-atakora-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/purbo-atakora-somaj-kollayan/file_00000000efe88211984c7a7fee7e28c5.png",
+      "src": "/purbo-atakora-somaj-kollayan/purbo-atakora-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
